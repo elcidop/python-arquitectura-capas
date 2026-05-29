@@ -1,45 +1,27 @@
-﻿<!DOCTYPE html>
-<html lang="es">
-<head>
-  <meta charset="UTF-8" />
-  <title>Python Main - Proyecto Educativo</title>
-  <style>
-    body { font-family: Arial, sans-serif; line-height: 1.6; padding: 20px; background: #f7f8fb; color: #1f2937; }
-    h1, h2, h3 { color: #111827; }
-    h1 { border-bottom: 4px solid #2563eb; padding-bottom: 10px; }
-    h2 { margin-top: 32px; color: #1d4ed8; }
-    h3 { color: #1e3a8a; }
-    p { margin: 12px 0; }
-    ul { margin: 10px 0 10px 24px; }
-    li { margin: 6px 0; }
-    .box { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; margin-bottom: 24px; }
-    .tag { display: inline-block; background: #e0f2fe; color: #0369a1; padding: 4px 10px; border-radius: 999px; margin-right: 8px; font-size: 0.95em; }
-    code { background: #f3f4f6; padding: 4px 8px; border-radius: 6px; }
-    pre { background: #1e293b; color: #f8fafc; padding: 16px; border-radius: 12px; overflow-x: auto; }
-    a { color: #2563eb; text-decoration: none; }
-  </style>
-</head>
-<body>
-  <h1>Python Main - Proyecto Educativo</h1>
-  <p>Este proyecto ha sido actualizado para funcionar con <strong>una Arquitectura por Capas</strong>. Actualmente está organizado para que sea más mantenible, claro y fácil de escalar.</p>
+﻿PYTHON MAIN - PROYECTO EDUCATIVO
+================================
 
-  <div class="box">
-    <h2>✳️ Actualización principal</h2>
-    <p>Se reorganizó la aplicación dentro de las capas de <strong>Models</strong>, <strong>Services</strong> y <strong>Repositories</strong>. El archivo <code>src/app.py</code> ahora orquesta el flujo entre estas capas sin contener la lógica de negocio principal.</p>
-    <h3>Carpetas actualizadas</h3>
-    <ul>
-      <li><code>src/models/</code>: modelos de dominio con <code>User</code> y <code>DataEntry</code>.</li>
-      <li><code>src/services/</code>: lógica de negocio para análisis, procesamiento y gestión de usuarios.</li>
-      <li><code>src/repositories/</code>: almacenamiento en memoria abstraído y CRUD para datos y usuarios.</li>
-      <li><code>src/app.py</code>: punto de orquestación simplificado.</li>
-      <li><code>src/__init__.py</code>: exporta componentes públicos y define versión <code>2.0.0</code>.</li>
-      <li><code>docs/ARCHITECTURE.txt</code>: nueva documentación explicativa de la arquitectura.</li>
-    </ul>
-  </div>
+Actualización: Arquitectura por Capas
+------------------------------------
+Este proyecto fue reorganizado para utilizar una arquitectura por capas.
+La aplicación ahora separa claramente:
+- Modelos de dominio (`src/models/`)
+- Lógica de negocio y procesamiento (`src/services/`)
+- Acceso a datos y repositorios (`src/repositories/`)
+- Orquestación principal en `src/app.py`
 
-  <div class="box">
-    <h2>📁 Estructura de Carpetas</h2>
-    <pre>python-main/
+Qué se hizo
+-----------
+- Se crearon modelos `User` y `DataEntry` en `src/models/`.
+- Se implementaron servicios en `src/services/` para análisis, procesamiento y gestión de usuarios.
+- Se agregó persistencia en memoria con `src/repositories/`.
+- `src/app.py` ahora orquesta las capas sin contener la lógica de negocio completa.
+- `src/__init__.py` expone los componentes principales y actualiza la versión a 2.0.0.
+- Se agregó documentación de arquitectura en `docs/ARCHITECTURE.txt`.
+
+Estructura de carpetas
+----------------------
+python-main/
 ├── src/
 │   ├── models/
 │   │   ├── user.py
@@ -61,76 +43,51 @@
 ├── main.py
 ├── config.ini
 ├── requirements.txt
-└── setup.py</pre>
-  </div>
+└── setup.py
 
-  <div class="box">
-    <h2>🧩 Arquitectura por Capas</h2>
-    <p>La aplicación está organizada en capas separadas para que cada responsabilidad quede clara:</p>
-    <ul>
-      <li><strong>Models</strong>: estructuras de datos y validación.</li>
-      <li><strong>Services</strong>: reglas de negocio y procesamiento.</li>
-      <li><strong>Repositories</strong>: acceso y persistencia de datos.</li>
-      <li><strong>App</strong>: orquestación y uso de las demás capas.</li>
-    </ul>
-    <p>Esto mejora la mantenibilidad y permite cambiar la fuente de datos sin modificar la lógica de negocio.</p>
-  </div>
+Arquitectura por Capas
+----------------------
+1. Models: define las estructuras de datos y validaciones.
+2. Services: contiene la lógica de negocio y el procesamiento.
+3. Repositories: abstrae el acceso y persistencia de datos.
+4. App: orquesta la ejecución y el flujo de la aplicación.
 
-  <div class="box">
-    <h2>🚀 Uso rápido</h2>
-    <pre>python -m venv venv
+Beneficios
+----------
+- Código más limpio y fácil de mantener.
+- Separación de responsabilidades.
+- Mayor claridad para pruebas y extensiones.
+- Preparado para cambiar la capa de datos sin tocar el negocio.
+
+Uso rápido
+----------
+python -m venv venv
 venv\Scripts\activate
 pip install -r requirements.txt
-python main.py</pre>
-  </div>
+python main.py
 
-  <div class="box">
-    <h2>🧪 Ejecutar pruebas</h2>
-    <pre>python -m pytest tests/test_main.py -v</pre>
-    <p>Opcional:</p>
-    <pre>python -m pytest tests/test_main.py --cov=src --cov=utils</pre>
-  </div>
+Ejecutar pruebas
+----------------
+python -m pytest tests/test_main.py -v
 
-  <div class="box">
-    <h2>📌 Cambios destacados de la versión</h2>
-    <ul>
-      <li>Nuevo diseño por capas: <code>models/</code>, <code>services/</code> y <code>repositories/</code>.</li>
-      <li><code>app.py</code> simplificado para ejecutar un flujo modular.</li>
-      <li>Modelos con validación y serialización.</li>
-      <li>Servicios independientes de negocio.</li>
-      <li>Repositorios que abstraen la persistencia de datos.</li>
-      <li>Versión actualizada a <code>2.0.0</code>.</li>
-    </ul>
-  </div>
+Cambios destacados
+------------------
+- Nuevo diseño por capas: `models/`, `services/`, `repositories/`.
+- `src/app.py` simplificado como orquestador.
+- Modelos con validación y serialización.
+- Servicios independientes de negocio.
+- Repositorios que abstraen la persistencia.
+- Versión actualizada a 2.0.0.
 
-  <div class="box">
-    <h2>💡 Beneficios</h2>
-    <ul>
-      <li>Mejor organización del código.</li>
-      <li>Pruebas más fáciles de mantener.</li>
-      <li>Separación clara de responsabilidades.</li>
-      <li>Listo para ampliar con base de datos real.</li>
-      <li>Menos lógica en el archivo principal.</li>
-    </ul>
-  </div>
+Documentación
+-------------
+- docs/ARCHITECTURE.txt : explicación de la arquitectura por capas.
+- docs/INSTALLATION.txt : guía de instalación.
+- docs/USAGE.txt : uso de la aplicación.
+- docs/TESTING.txt : ejecución de pruebas.
 
-  <div class="box">
-    <h2>📄 Documentación</h2>
-    <ul>
-      <li><code>docs/ARCHITECTURE.txt</code> - Explica la arquitectura por capas.</li>
-      <li><code>docs/INSTALLATION.txt</code> - Guía de instalación.</li>
-      <li><code>docs/USAGE.txt</code> - Uso de la aplicación.</li>
-      <li><code>docs/TESTING.txt</code> - Ejecución de pruebas.</li>
-    </ul>
-  </div>
+Licencia
+--------
+MIT License - Libre para usar en proyectos personales y educativos.
 
-  <div class="box">
-    <h2>📄 Licencia</h2>
-    <p>MIT License - Libre para usar en proyectos personales y educativos.</p>
-  </div>
-
-  <footer>
-    <p>© Python Main - Arquitectura por Capas</p>
-  </footer>
-</body>
-</html>
+© Python Main - Arquitectura por Capas
