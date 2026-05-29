@@ -1,0 +1,7 @@
+requirements-dev
+flask
+requests
+pytest
+pytest-cov
+python-dotenv
+PyYAML

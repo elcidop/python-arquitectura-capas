@@ -1,0 +1,222 @@
+# Documentación de Desarrollo
+
+## Arquitectura del Proyecto
+
+```
+Application (app.py)
+    ├── Config (config.py)
+    ├── Logger (helpers.py)
+    └── Validadores (validators.py)
+         └── Funciones auxiliares (helpers.py)
+```
+
+## Flujo de Ejecución
+
+1. main.py → importa Application
+2. Application.__init__() → carga Config y Logger
+3. Application.run() → muestra menú
+4. Usuario selecciona opción
+5. Se ejecuta función correspondiente
+6. Se registra en Logger
+7. Retorna al menú
+
+## Patrones de Diseño Usados
+
+### 1. Singleton Pattern (Logger)
+```python
+class Logger:
+    _loggers = {}  # Almacena instancias
+    
+    def __init__(self, name):
+        if name not in self._loggers:
+            # Crear nueva instancia
+```
+
+### 2. Factory Pattern (Config)
+```python
+@classmethod
+def load_from_file(cls, config_file):
+    # Crea configuración desde archivo
+```
+
+### 3. Facade Pattern (Application)
+```python
+class Application:
+    def __init__(self):
+        self.config = Config()
+        self.logger = Logger(__name__)
+```
+
+## Convepciones de Codificación
+
+### Nombres
+- Clases: PascalCase (MyClass)
+- Funciones: snake_case (my_function)
+- Constantes: UPPER_SNAKE_CASE (MY_CONSTANT)
+- Privadas: _leading_underscore
+
+### Docstrings
+```python
+def validate_email(email: str) -> bool:
+    """
+    Valida una dirección de correo electrónico.
+    
+    Args:
+        email (str): Dirección de correo a validar
+        
+    Returns:
+        bool: True si es válido, False en caso contrario
+    """
+```
+
+### Type Hints
+```python
+def validate_number(value: Union[int, float], 
+                   min_val: int = 0, 
+                   max_val: int = 100) -> bool:
+```
+
+## Estructura de Imports
+
+Orden recomendado:
+```python
+# 1. Standard library
+import sys
+import os
+from configparser import ConfigParser
+
+# 2. Third-party imports
+import requests
+from flask import Flask
+
+# 3. Local imports
+from .config import Config
+from utils.helpers import Logger
+```
+
+## Variables de Entorno
+
+```python
+# Leer desde entorno
+import os
+
+db_host = os.getenv('DB_HOST', 'localhost')  # Con valor por defecto
+```
+
+## Manejo de Errores
+
+```python
+try:
+    # Código que puede fallar
+    result = processar_datos(input_user)
+except ValueError as e:
+    logger.error(f"Error de validación: {e}")
+except Exception as e:
+    logger.error(f"Error inesperado: {e}")
+```
+
+## Logging
+
+```python
+logger = Logger(__name__)
+
+logger.info("Mensaje informativo")      # INFO
+logger.warning("Posible problema")      # WARNING
+logger.error("Error ocurrido")          # ERROR
+logger.debug("Información de debug")    # DEBUG
+```
+
+## Módulos Principales
+
+### src/app.py
+- Orquesta lógica de aplicación
+- Menú interactivo
+- Métodos para cada opción
+
+### src/config.py
+- Gestión centralizada de config
+- Carga desde archivos
+- Variables de entorno
+
+### utils/helpers.py
+- Funciones reutilizables
+- Logger centralizado
+- Formateo de salida
+
+### utils/validators.py
+- Validación de datos
+- Filtrado de entrada
+- Limpieza de datos
+
+## Adición de Nuevas Características
+
+### 1. Nueva Función de Validación
+```python
+# En utils/validators.py
+def validate_phone(phone: str) -> bool:
+    """Valida número telefónico"""
+    pattern = r'^\+?1?\d{9,15}$'
+    return re.match(pattern, phone) is not None
+```
+
+### 2. Nueva Opción de Menú
+```python
+# En src/app.py
+elif choice == '5':
+    self.new_feature()
+
+def new_feature(self):
+    """Nueva funcionalidad"""
+    print("\n--- Nueva Característica ---")
+    # Implementación
+```
+
+### 3. Nueva Prueba
+```python
+# En tests/test_main.py
+def test_validate_phone_valid(self):
+    self.assertTrue(validate_phone("+1234567890"))
+```
+
+## Configuración de IDE
+
+### VS Code
+- Extension: Python
+- Extension: Pylance
+- Extension: Pytest
+
+### PyCharm
+- Marcar carpeta 'src' como Sources Root
+- Configurar pytest como test runner
+
+## Build y Distribución
+
+```bash
+# Instalar dependencias de desarrollo
+pip install -r requirements.txt
+
+# Ejecutar pruebas
+python -m pytest tests/ -v
+
+# Build del paquete
+python setup.py sdist bdist_wheel
+
+# Subir a PyPI (requiere credenciales)
+twine upload dist/*
+```
+
+## Performance
+
+Consideraciones:
+- Validación rápida (no llamadas a red)
+- Logging asincrónico (futuro)
+- Caché de configuración
+- Índices para búsquedas
+
+## Seguridad
+
+- No almacenar contraseñas en código
+- Validar todas las entradas
+- Usar HTTPS para APIs
+- No logging de datos sensibles
+- Sanitizar entrada del usuario

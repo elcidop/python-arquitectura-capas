@@ -1,0 +1,113 @@
+# Guía de Uso de la Aplicación
+
+## Menú Principal
+
+Al ejecutar `python main.py`, verás el siguiente menú:
+
+```
+==================================================
+  Python Main Application
+==================================================
+
+=== MENÚ PRINCIPAL ===
+1. Procesar datos
+2. Ver configuración
+3. Ejecutar pruebas
+4. Salir
+
+Selecciona una opción (1-4): 
+```
+
+## Opciones del Menú
+
+### 1. Procesar Datos
+Esta opción permite procesar y analizar texto:
+
+Pasos:
+1. Selecciona opción 1
+2. Ingresa un texto (máximo 500 caracteres)
+3. Se mostrará un análisis con:
+   - Longitud del texto
+   - Número de palabras
+   - Texto invertido
+
+Ejemplo:
+```
+Ingresa un texto: Hola Mundo
+Resultado del análisis:
+  - Texto: Hola Mundo
+  - Longitud: 10 caracteres
+  - Palabras: 2 palabras
+  - Texto invertido: odnum aloH
+```
+
+### 2. Ver Configuración
+Muestra todos los parámetros de configuración actual:
+
+```
+--- Configuración de la Aplicación ---
+  app_name: Python Main Application
+  version: 1.0.0
+  debug: True
+  base_dir: /ruta/del/proyecto
+  data_dir: /ruta/del/proyecto/data
+```
+
+### 3. Ejecutar Pruebas
+Ejecuta pruebas internas para verificar el funcionamiento:
+
+```
+--- Ejecutando Pruebas ---
+✓ Prueba 1: Validación de entrada... PASADA
+✓ Prueba 2: Procesamiento de datos... PASADA
+✓ Prueba 3: Análisis de texto... PASADA
+
+3/3 pruebas completadas exitosamente.
+```
+
+### 4. Salir
+Cierra la aplicación correctamente.
+
+## Validaciones
+
+La aplicación valida:
+- Entrada no vacía
+- Longitud de texto (entre 1 y 500 caracteres)
+- Formato de correos electrónicos
+- Rangos de números
+- Formatos de URLs
+- Tipos de datos en listas
+- Claves de diccionarios
+
+## Ejemplos de Entrada
+
+### Entrada Válida
+- "Hola Mundo" ✓
+- "Este es un texto válido" ✓
+- "123 de prueba" ✓
+
+### Entrada Inválida
+- "" (vacío) ✗
+- "Texto más de 500 caracteres..." ✗
+- Solo espacios "   " ✗
+
+## Archivos de Salida
+
+Los resultados pueden guardarse en:
+- `data/` - Datos procesados
+- `logs/` - Registros de ejecución (cuando sea implementado)
+
+## Teclado de Atajos
+
+- `Ctrl+C` - Interrumpe la aplicación en cualquier momento
+- `Enter` - Confirma entrada o selección
+
+## Historial de Sesión
+
+La aplicación registra (cuando esté implementado):
+- Hora de inicio/cierre
+- Operaciones realizadas
+- Errores encontrados
+- Datos procesados
+
+Revisa los logs en la carpeta `logs/`

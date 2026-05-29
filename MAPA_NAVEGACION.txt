@@ -1,0 +1,297 @@
+================================================================================
+                    🗺️  MAPA DE NAVEGACIÓN DEL PROYECTO
+================================================================================
+
+¿POR DÓNDE EMPEZAR?
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ 📍 ESTÁS AQUÍ                                                               │
+│ Carpeta: c:\Users\User\OneDrive\Documentos\GitHub\python-main              │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+================================================================================
+⭐ PRIMEROS PASOS (ORDEN RECOMENDADO)
+================================================================================
+
+[1] Leo QUICK_START.txt                  ← COMIENZA AQUÍ (5 minutos)
+    │
+    ├─ Instalación rápida
+    ├─ Ejecutar aplicación
+    ├─ Correr pruebas
+    └─ Verificación rápida
+
+    [2] Executo: python main.py          ← Pruebo la aplicación
+        │
+        ├─ Opción 1: Procesar datos
+        ├─ Opción 2: Ver configuración
+        ├─ Opción 3: Ejecutar pruebas
+        └─ Opción 4: Salir
+
+        [3] Leo README.txt                ← Visión general completa
+            │
+            ├─ Descripción del proyecto
+            ├─ Componentes principales
+            ├─ Lecciones de programación
+            └─ Próximas mejoras
+
+            [4] Exploro el código
+                │
+                ├─ src/app.py             ← Lógica principal
+                ├─ src/config.py          ← Configuración
+                ├─ utils/helpers.py       ← Funciones auxiliares
+                └─ utils/validators.py    ← Validadores
+
+                [5] Estudio las pruebas
+                    │
+                    └─ tests/test_main.py  ← Entiende qué prueba qué
+
+================================================================================
+🧭 MAPA POR ACTIVIDAD
+================================================================================
+
+┌─ ¿QUIERO APRENDER PROGRAMACIÓN PYTHON?
+│  └─ Lee: QUICK_START.txt → README.txt → docs/DEVELOPMENT.txt
+│     Código: src/ → utils/ → tests/
+│     Tutorial: docs/INSTALLATION.txt
+
+├─ ¿QUIERO EJECUTAR LA APP?
+│  └─ QUICK_START.txt → python main.py
+│     Ve a: docs/USAGE.txt para entender opciones
+
+├─ ¿QUIERO ENTENDER PRUEBAS?
+│  └─ Lee: docs/TESTING.txt
+│     Ejecuta: python -m pytest tests/test_main.py -v
+│     Código: tests/test_main.py
+
+├─ ¿QUIERO AGREGAR FUNCIONALIDAD?
+│  └─ Lee: docs/DEVELOPMENT.txt
+│     Edita: src/app.py o utils/
+│     Crea test: tests/test_main.py
+│     Ejecuta: python -m pytest
+
+├─ ¿QUIERO ENTENDER LA ESTRUCTURA?
+│  └─ Lee: ESTRUCTURA_PROYECTO.txt (este documento)
+│     Revisa: PROYECTO_RESUMEN.txt
+
+└─ ¿QUIERO USAR COMO TEMPLATE?
+   └─ Copia el proyecto
+      Renombra según tu proyecto
+      Modifica: config.ini y README.txt
+      Agrega tu código en src/
+
+================================================================================
+📂 GUÍA DE CARPETAS
+================================================================================
+
+📁 RAÍZ (python-main/)
+   ├─ ⭐ QUICK_START.txt         ← Comienza aquí
+   ├─ README.txt                 ← Documentación completa
+   ├─ PROYECTO_RESUMEN.txt       ← Resumen ejecutivo
+   ├─ ESTRUCTURA_PROYECTO.txt    ← Este documento
+   ├─ main.py                    ← Ejecutable principal
+   ├─ config.ini                 ← Configuración
+   ├─ requirements.txt           ← Dependencias
+   └─ setup.py                   ← Setup del paquete
+
+📁 src/                          (Código principal)
+   ├─ app.py                     ← Application class
+   ├─ config.py                  ← Config class
+   └─ __init__.py                ← Inicializador
+
+📁 utils/                        (Funciones reutilizables)
+   ├─ helpers.py                 ← Logger + funciones
+   ├─ validators.py              ← Validadores
+   └─ __init__.py                ← Inicializador
+
+📁 tests/                        (Pruebas)
+   ├─ test_main.py               ← Suite de pruebas
+   └─ __init__.py                ← Inicializador
+
+📁 data/                         (Datos)
+   ├─ ejemplo.txt                ← Archivo de ejemplo
+   └─ ejemplo_datos.json         ← JSON de ejemplo
+
+📁 docs/                         (Documentación)
+   ├─ INSTALLATION.txt           ← Instalación detallada
+   ├─ USAGE.txt                  ← Cómo usar
+   ├─ TESTING.txt                ← Pruebas
+   └─ DEVELOPMENT.txt            ← Desarrollo
+
+📁 logs/                         (Registros - se crean al ejecutar)
+
+================================================================================
+📖 DOCUMENTACIÓN - ÍNDICE RÁPIDO
+================================================================================
+
+¿QUÉ BUSCO?                          DOCUMENTO QUE LEO
+───────────────────────────────────────────────────────────────────────────
+Empezar rápido (5 min)              → QUICK_START.txt
+Visión general del proyecto         → README.txt
+Resumen completo                    → PROYECTO_RESUMEN.txt
+Estructura de carpetas              → ESTRUCTURA_PROYECTO.txt
+Cómo instalar                       → docs/INSTALLATION.txt
+Cómo usar la aplicación             → docs/USAGE.txt
+Pruebas unitarias                   → docs/TESTING.txt
+Desarrollo y arquitectura           → docs/DEVELOPMENT.txt
+Entender una función                → Docstring en el código
+Copiá estructura del proyecto       → setup.py + README.txt
+
+================================================================================
+🔄 FLUJO DE TRABAJO TÍPICO
+================================================================================
+
+SEMANA 1: APRENDER LA ESTRUCTURA
+├─ Lunes:    Instalar y ejecutar (QUICK_START.txt)
+├─ Martes:   Entender estructura (ESTRUCTURA_PROYECTO.txt)
+├─ Miércoles: Leer código principal (src/)
+├─ Jueves:   Entender pruebas (docs/TESTING.txt)
+└─ Viernes:  Modificar algo pequeño
+
+SEMANA 2: MODIFICAR EL CÓDIGO
+├─ Agregar nueva función en utils/
+├─ Escribir prueba para ella
+├─ Agregar al menú
+└─ Documentar cambios
+
+SEMANA 3: EXTENDER PROYECTO
+├─ Agregar conectividad (base de datos)
+├─ Crear más validadores
+├─ Mejorar UI
+└─ Agregar más pruebas
+
+================================================================================
+⌚ TIEMPO ESTIMADO POR ACTIVIDAD
+================================================================================
+
+Instalar y ejecutar          →  5 minutos
+Entender estructura          →  15 minutos
+Leer código existente        →  30-45 minutos
+Ejecutar y entender pruebas  →  20 minutos
+Agregar una función pequeña  →  15 minutos
+Crear prueba para función    →  10 minutos
+Extender proyecto importante →  2-4 horas
+
+TOTAL para dominarlo:        ~2-3 horas
+
+================================================================================
+🎯 CHECKLIST DE APRENDIZAJE
+================================================================================
+
+□ Instalé las dependencias
+□ Ejecuté python main.py
+□ Probé las 4 opciones del menú
+□ Ejecuté las pruebas
+□ Leí README.txt
+□ Entendí la estructura en src/
+□ Entendí la estructura en utils/
+□ Entendí qué hacen los tests
+□ Modifiqué un validador
+□ Creé una nueva prueba
+□ Agregué opción al menú
+□ Documenté mi cambio
+□ Ejecuté todas las pruebas
+□ Extendí con nueva característica
+
+================================================================================
+🚀 COMANDOS ÚTILES RÁPIDOS
+================================================================================
+
+EJECUCIÓN
+│ python main.py                          Ejecutar aplicación
+│ python -m pytest tests/test_main.py -v  Correr pruebas
+│ python -m pytest --cov=src --cov=utils Cobertura de código
+
+INSTALACIÓN
+│ python -m venv venv                    Crear entorno virtual
+│ venv\Scripts\activate                  Activar (Windows)
+│ source venv/bin/activate               Activar (Linux/Mac)
+│ pip install -r requirements.txt        Instalar dependencias
+
+INFORMACIÓN
+│ python --version                        Ver versión Python
+│ pip list                               Listar paquetes
+│ python -m pydoc src.app                Documentación de módulo
+
+DESARROLLO
+│ python setup.py develop                Instalar en desarrollo
+│ python -m py_compile src/app.py       Compilar código
+│ python -c "import src; print(src)"    Probar import
+
+================================================================================
+🆘 PREGUNTAS FRECUENTES RÁPIDAS
+================================================================================
+
+P: ¿Por dónde empiezo?
+R: Lee QUICK_START.txt (5 minutos)
+
+P: ¿Cómo ejecuto la aplicación?
+R: python main.py
+
+P: ¿Cómo ejecuto las pruebas?
+R: python -m pytest tests/test_main.py -v
+
+P: ¿Dónde está la documentación?
+R: Carpeta docs/ + README.txt
+
+P: ¿Cómo agrego funcionalidad?
+R: Ver docs/DEVELOPMENT.txt
+
+P: ¿Puedo usar esto para aprender?
+R: ¡Sí! Está diseñado para eso
+
+P: ¿Dónde están los datos?
+R: Carpeta data/
+
+P: ¿Cómo cambio la configuración?
+R: Edita config.ini o usa variables de entorno
+
+================================================================================
+🗂️  ÍNDICE DE ARCHIVOS
+================================================================================
+
+Punto de entrada:           main.py
+Aplicación principal:       src/app.py
+Configuración:             src/config.py + config.ini
+Logger:                    utils/helpers.py
+Validadores:               utils/validators.py
+Tests:                     tests/test_main.py
+
+Docs de inicio:            QUICK_START.txt
+Docs principales:          README.txt
+Docs de estructura:        ESTRUCTURA_PROYECTO.txt
+Docs de resumen:           PROYECTO_RESUMEN.txt
+
+Guías especializadas:
+  Instalación:             docs/INSTALLATION.txt
+  Uso:                     docs/USAGE.txt
+  Pruebas:                 docs/TESTING.txt
+  Desarrollo:              docs/DEVELOPMENT.txt
+
+Datos de ejemplo:          data/
+Configuración:             config.ini, requirements.txt, setup.py
+
+================================================================================
+✨ RECUERDA
+================================================================================
+
+1. ✓ Comienza con QUICK_START.txt
+2. ✓ Ejecuta python main.py para ver la app en acción
+3. ✓ Lee el código fuente con los docstrings
+4. ✓ Ejecuta las pruebas para entender qué debería pasar
+5. ✓ Experimenta modificando el código
+6. ✓ No tengas miedo de romper cosas - ¡es para aprender!
+7. ✓ Crea pruebas para tus cambios
+8. ✓ Documenta lo que haces
+9. ✓ Referencia este mapa cuando necesites orientarte
+10. ✓ ¡Disfruta aprendiendo Python! 🐍
+
+================================================================================
+                      ¡BIENVENIDO AL PROYECTO!
+================================================================================
+
+Estás en la raíz del proyecto.
+Tu siguiente paso es abrir QUICK_START.txt
+
+¡Feliz codificación! 🚀
+
+================================================================================

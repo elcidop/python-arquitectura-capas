@@ -1,0 +1,23 @@
+# Archivo de Ejemplo - Datos JSON
+# Formato útil para procesar datos estructurados
+
+[
+  {
+    "id": 1,
+    "nombre": "Ejemplo 1",
+    "descripcion": "Primer elemento de muestra",
+    "estado": "activo"
+  },
+  {
+    "id": 2,
+    "nombre": "Ejemplo 2",
+    "descripcion": "Segundo elemento de muestra",
+    "estado": "inactivo"
+  },
+  {
+    "id": 3,
+    "nombre": "Ejemplo 3",
+    "descripcion": "Tercer elemento de muestra",
+    "estado": "activo"
+  }
+]

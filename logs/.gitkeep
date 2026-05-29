@@ -1,0 +1,9 @@
+logs/
+# Esta carpeta almacenará los archivos de registro (logs) de la aplicación
+# Se generan automáticamente cuando se ejecuta la aplicación
+
+Contenido esperado:
+- app.log              Logs generales de la aplicación
+- error.log            Logs de errores
+- debug.log            Logs de depuración
+- YYYY-MM-DD.log       Logs por fecha

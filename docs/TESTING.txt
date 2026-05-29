@@ -1,0 +1,153 @@
+# Guía de Pruebas Unitarias
+
+## ¿Qué son las Pruebas Unitarias?
+
+Las pruebas unitarias verifican que cada componente individual del código funciona correctamente de forma aislada. En este proyecto usamos `unittest` y `pytest`.
+
+## Estructura de Pruebas
+
+El archivo `tests/test_main.py` contiene 3 clases de prueba:
+
+### 1. TestValidators
+Prueba todas las funciones de validación:
+
+```python
+def test_validate_email_valid(self):
+    self.assertTrue(validate_email("usuario@example.com"))
+```
+
+Pruebas incluidas:
+- Email válido e inválido
+- Números dentro y fuera de rango
+- URLs correctas
+- Listas con tipos consistentes
+- Diccionarios con claves requeridas
+
+### 2. TestHelpers
+Prueba funciones auxiliares:
+
+```python
+def test_format_size_bytes(self):
+    result = format_size(1024)
+    self.assertIn('KB', result)
+```
+
+Pruebas incluidas:
+- Formateo de tamaños
+- Fusión de diccionarios
+- Generación de timestamps
+
+### 3. TestIntegration
+Prueba el flujo completo de la aplicación:
+
+```python
+def test_full_workflow(self):
+    # Valida entrada
+    self.assertTrue(validate_input("Test"))
+    # Valida email
+    self.assertTrue(validate_email("test@test.com"))
+```
+
+## Ejecutar Pruebas
+
+### Opción 1: Con unittest (integrado)
+```bash
+python -m unittest tests/test_main.py -v
+```
+
+### Opción 2: Con pytest (más moderno)
+```bash
+python -m pytest tests/test_main.py -v
+```
+
+### Opción 3: Con cobertura de código
+```bash
+python -m pytest tests/test_main.py --cov=src --cov=utils -v
+```
+
+### Opción 4: Desde la aplicación
+Selecciona opción 3 en el menú principal
+
+## Interpretar Resultados
+
+### Salida Exitosa
+```
+test_validate_email_valid (__main__.TestValidators) ... ok
+test_validate_email_invalid (__main__.TestValidators) ... ok
+
+Ran 9 tests in 0.025s
+OK
+```
+
+Significado:
+- ok = Prueba pasada ✓
+- FAIL = Prueba falló ✗
+- ERROR = Error en la ejecución ⚠
+
+## Crear Nuevas Pruebas
+
+Ejemplo de nueva prueba:
+
+```python
+def test_validate_input_length(self):
+    """Prueba longitud máxima de entrada"""
+    long_text = "a" * 1000  # Más de 500 caracteres
+    self.assertFalse(validate_input(long_text))
+```
+
+Agrégala a la clase correspondiente en `tests/test_main.py`
+
+## Aserciones Comunes
+
+| Aserción | Significado |
+|----------|-----------|
+| `assertTrue(x)` | Verifica que x sea True |
+| `assertFalse(x)` | Verifica que x sea False |
+| `assertEqual(a, b)` | Verifica que a == b |
+| `assertNotEqual(a, b)` | Verifica que a != b |
+| `assertIn(a, b)` | Verifica que a esté en b |
+| `assertIsNone(x)` | Verifica que x sea None |
+| `assertGreater(a, b)` | Verifica que a > b |
+
+## Cobertura de Código
+
+La cobertura mide qué porcentaje del código es ejecutado por las pruebas.
+
+Para ver el reporte:
+```bash
+python -m pytest tests/test_main.py --cov=src --cov=utils --cov-report=html
+```
+
+Se generará un archivo HTML en `htmlcov/index.html`
+
+## Buenas Prácticas
+
+1. ✓ Una prueba = Una funcionalidad
+2. ✓ Pruebas independientes (no dependen de otras)
+3. ✓ Nombres descriptivos: test_validate_email_valid()
+4. ✓ Prueba casos positivos y negativos
+5. ✓ Mantén pruebas rápidas y simples
+6. ✗ No uses datos aleatorios
+7. ✗ No dependas de orden de pruebas
+
+## Ciclo TDD (Test-Driven Development)
+
+1. Escribe la prueba
+2. Verifica que falle
+3. Implementa el código
+4. Verifica que pase
+5. Refactoriza si es necesario
+6. Repite
+
+## Depuración de Pruebas
+
+Para debug detallado:
+
+```bash
+python -m pytest tests/test_main.py -v -s --tb=long
+```
+
+Banderas:
+- `-v` = Verbose (detallado)
+- `-s` = Muestra print statements
+- `--tb=long` = Stack trace completo

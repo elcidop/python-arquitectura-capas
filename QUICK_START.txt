@@ -1,0 +1,198 @@
+================================================================================
+                   🚀 GUÍA DE INICIO RÁPIDO (QUICK START)
+================================================================================
+
+TIEMPO ESTIMADO: 5 minutos para tener la aplicación funcionando
+
+================================================================================
+📋 REQUISITOS PREVIOS
+================================================================================
+
+✓ Python 3.8 o superior instalado
+✓ pip (gestor de paquetes) - generalmente viene con Python
+
+Verificar instalación:
+  python --version
+  pip --version
+
+================================================================================
+⚡ PASO 1: PREPARAR ENTORNO VIRTUAL (1 minuto)
+================================================================================
+
+En Windows (PowerShell):
+  python -m venv venv
+  venv\Scripts\activate
+
+En macOS/Linux (Terminal):
+  python3 -m venv venv
+  source venv/bin/activate
+
+✓ Deberías ver (venv) al inicio de tu línea de comandos
+
+================================================================================
+📦 PASO 2: INSTALAR DEPENDENCIAS (1 minuto)
+================================================================================
+
+  pip install -r requirements.txt
+
+Esto instala:
+  ✓ pytest          (para pruebas)
+  ✓ python-dotenv   (para variables de entorno)
+  ✓ PyYAML         (para archivos YAML)
+
+================================================================================
+▶️ PASO 3: EJECUTAR LA APLICACIÓN (1 minuto)
+================================================================================
+
+  python main.py
+
+Verás la siguiente pantalla:
+
+  ==================================================
+    Python Main Application
+  ==================================================
+  
+  === MENÚ PRINCIPAL ===
+  1. Procesar datos
+  2. Ver configuración
+  3. Ejecutar pruebas
+  4. Salir
+  
+  Selecciona una opción (1-4):
+
+================================================================================
+🧪 PASO 4: PROBAR OPCIONES (2 minutos)
+================================================================================
+
+OPCIÓN 1: Procesar datos
+  → Escribe: "Hola Mundo"
+  → Verás análisis: longitud, palabras, texto invertido
+
+OPCIÓN 2: Ver configuración
+  → Muestra todos los parámetros actuales
+  → Demuestra cómo acceder a la configuración
+
+OPCIÓN 3: Ejecutar pruebas
+  → Ejecuta 15+ pruebas unitarias
+  → Verifica que todo funciona correctamente
+
+OPCIÓN 4: Salir
+  → Cierra la aplicación
+
+================================================================================
+✅ VERIFICAR QUE TODO FUNCIONA
+================================================================================
+
+PRUEBA RÁPIDA EN TERMINAL:
+  python -m pytest tests/test_main.py -v
+
+Deberías ver:
+  ✓ test_validate_email_valid
+  ✓ test_validate_number_valid
+  ✓ test_format_size_bytes
+  ... más pruebas ...
+  
+  Ran X tests in 0.XXs
+  OK
+
+================================================================================
+📂 ESTRUCTURA BÁSICA
+================================================================================
+
+src/          → Código de la aplicación
+utils/        → Funciones auxiliares
+tests/        → Pruebas unitarias
+data/         → Datos de entrada/salida
+docs/         → Documentación completa
+main.py       → Ejecutable principal
+config.ini    → Configuración
+
+================================================================================
+📖 DOCUMENTACIÓN DISPONIBLE
+================================================================================
+
+Para más información:
+  ✓ README.txt              - Visión general completa
+  ✓ PROYECTO_RESUMEN.txt    - Resumen detallado
+  ✓ docs/INSTALLATION.txt   - Instalación detallada
+  ✓ docs/USAGE.txt          - Cómo usar la aplicación
+  ✓ docs/TESTING.txt        - Guía de pruebas
+  ✓ docs/DEVELOPMENT.txt    - Guía de desarrollo
+
+================================================================================
+❓ SOLUCIÓN DE PROBLEMAS RÁPIDA
+================================================================================
+
+PROBLEMA: "ModuleNotFoundError"
+SOLUCIÓN: 
+  1. Verifica que estés en la carpeta correcta: cd python-main
+  2. Activa venv: venv\Scripts\activate
+  3. Reinstala: pip install -r requirements.txt
+
+PROBLEMA: "Python no reconocido"
+SOLUCIÓN:
+  1. Instala Python desde python.org
+  2. Agrega Python al PATH durante instalación
+
+PROBLEMA: "Permiso denegado"
+SOLUCIÓN:
+  1. Abre terminal como Administrador (Windows)
+  2. O usa: sudo python main.py (Linux/Mac)
+
+================================================================================
+🎯 PRÓXIMOS PASOS (DESPUÉS DE LAS PRUEBAS INICIALES)
+================================================================================
+
+1. Lee la documentación completa en README.txt
+2. Explora el código fuente en src/
+3. Estudia las pruebas en tests/test_main.py
+4. Intenta agregar una nueva función
+5. Crea tu propia prueba unitaria
+
+EJEMPLO DE TAREA:
+  □ Crear validator para números telefónicos
+  □ Agregar opción al menú para validar teléfono
+  □ Escribir prueba unitaria para el validator
+
+================================================================================
+💡 CONSEJOS ÚTILES
+================================================================================
+
+✓ Mantén el entorno virtual (venv) activado siempre
+✓ Lee los archivos de documentación en docs/
+✓ Experimenta con el código - no te preocupes por romper nada
+✓ Usa las pruebas para verificar tus cambios: python -m pytest
+✓ Revisa los docstrings del código para entender cómo funciona
+
+================================================================================
+🎓 APRENDIZAJE RECOMENDADO
+================================================================================
+
+Día 1: Instalación y pruebas básicas (este archivo)
+Día 2-3: Leer código en src/ y utils/
+Día 4-5: Estudiar pruebas unitarias
+Día 6-7: Modificar y extender la aplicación
+Semana 2: Agregar nuevas características
+
+================================================================================
+📞 RECURSOS ADICIONALES
+================================================================================
+
+Python Oficial:       https://www.python.org/
+Documentación Python: https://docs.python.org/3/
+Pytest:              https://docs.pytest.org/
+Real Python:        https://realpython.com/
+
+================================================================================
+✨ ¡LISTO PARA COMENZAR!
+================================================================================
+
+Ahora puedes:
+1. python main.py        → Ejecutar la aplicación
+2. python -m pytest -v   → Correr las pruebas
+3. Estudiar el código    → Aprender Python profesional
+4. Extender el proyecto  → Crear nuevas características
+
+¡Feliz codificación! 🐍
+
+================================================================================

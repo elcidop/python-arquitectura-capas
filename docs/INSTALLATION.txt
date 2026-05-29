@@ -1,0 +1,64 @@
+# Guía de Instalación y Configuración
+
+## Requisitos Previos
+- Python 3.8 o superior
+- pip (gestor de paquetes)
+- Git (opcional)
+
+## Pasos de Instalación
+
+### 1. Clonar o Descargar el Proyecto
+```bash
+git clone <URL-del-repositorio>
+cd python-main
+```
+
+### 2. Crear un Entorno Virtual (Recomendado)
+```bash
+# En Windows
+python -m venv venv
+venv\Scripts\activate
+
+# En macOS/Linux
+python -m venv venv
+source venv/bin/activate
+```
+
+### 3. Instalar Dependencias
+```bash
+pip install -r requirements.txt
+```
+
+### 4. Verificar Instalación
+```bash
+python main.py
+```
+
+Si ves el menú principal, ¡la instalación fue exitosa!
+
+## Estructura de Variables de Entorno
+
+Crea un archivo `.env` en la raíz del proyecto:
+
+```
+DEBUG=True
+LOG_LEVEL=INFO
+DB_HOST=localhost
+DB_PORT=5432
+DB_NAME=python_main_db
+```
+
+## Solución de Problemas
+
+### Error: "ModuleNotFoundError"
+- Asegúrate de estar en el directorio correcto
+- Verifica que el entorno virtual esté activado
+- Reinstala los requisitos: `pip install -r requirements.txt --force-reinstall`
+
+### Error: "Permission Denied"
+- En Windows: Abre PowerShell como Administrador
+- En Linux/Mac: Usa `sudo` o configura permisos: `chmod +x main.py`
+
+### La aplicación no arranca
+- Verifica que Python esté en PATH
+- Comprueba la versión: `python --version`

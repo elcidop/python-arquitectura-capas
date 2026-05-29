@@ -1,0 +1,16 @@
+ARCHIVO DE EJEMPLO - DATOS DE ENTRADA
+
+Este archivo es un ejemplo de dato que puede procesarse en la aplicación.
+
+Contenido de muestra:
+- Este es un ejemplo de texto para procesar
+- La aplicación analizará este contenido
+- Calculará longitud, número de palabras, y más
+
+Tipos de datos soportados:
+1. Texto plano
+2. Números
+3. Caracteres especiales
+4. Múltiples líneas
+
+Este archivo puede eliminarse y reemplazarse con datos reales.
