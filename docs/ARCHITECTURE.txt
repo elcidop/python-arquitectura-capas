@@ -1,0 +1,393 @@
+ARQUITECTURA DE CAPAS - v2.0.0
+
+════════════════════════════════════════════════════════════════════════════════
+
+📐 INTRODUCCIÓN
+
+El proyecto ahora implementa una arquitectura de capas profesional que separa
+claramente las responsabilidades del código. Esto facilita mantenimiento,
+testing, escalabilidad y reutilización de componentes.
+
+════════════════════════════════════════════════════════════════════════════════
+
+🏗️  CAPAS DE LA ARQUITECTURA
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                            CAPA DE PRESENTACIÓN                             │
+│                          (app.py - Aplicación)                              │
+│  • Menú interactivo                                                          │
+│  • Orquestación de servicios                                                 │
+│  • Interfaz con el usuario                                                   │
+└──────────┬──────────────────────────────────────────────────────────────────┘
+           │
+           ▼
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                           CAPA DE SERVICIOS                                 │
+│                       (services/ - Lógica de Negocio)                        │
+│  • TextAnalyzerService       → Análisis de textos                            │
+│  • DataProcessorService      → Procesamiento de datos                        │
+│  • UserService               → Gestión de usuarios                           │
+│  Características:                                                             │
+│  ✓ Contienen la lógica compleja                                             │
+│  ✓ No acceden directamente a BD                                             │
+│  ✓ Llaman a repositorios para datos                                         │
+│  ✓ Reutilizables desde cualquier interfaz                                   │
+└──────────┬──────────────────────────────────────────────────────────────────┘
+           │
+           ▼
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                         CAPA DE REPOSITORIOS                                │
+│                   (repositories/ - Acceso a Datos)                          │
+│  • DataRepository            → CRUD de DataEntry                            │
+│  • UserRepository            → CRUD de User                                 │
+│  Características:                                                             │
+│  ✓ Abstrae acceso a datos                                                   │
+│  ✓ Fácil cambiar de BD sin afectar servicios                                │
+│  ✓ En este momento: almacenamiento en memoria                               │
+│  ✓ En el futuro: SQL, MongoDB, APIs, etc                                    │
+└──────────┬──────────────────────────────────────────────────────────────────┘
+           │
+           ▼
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                            CAPA DE MODELOS                                  │
+│                       (models/ - Estructura de Datos)                        │
+│  • User                      → Estructura de usuario (dataclass)             │
+│  • DataEntry                 → Estructura de entrada (dataclass)             │
+│  Características:                                                             │
+│  ✓ Define estructura formal de datos                                        │
+│  ✓ Validación en __post_init__()                                            │
+│  ✓ Métodos to_dict() y from_dict()                                          │
+│  ✓ Independientes de BD                                                     │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+════════════════════════════════════════════════════════════════════════════════
+
+📂 ESTRUCTURA DE CARPETAS
+
+src/
+├── models/                          CAPA 4: Estructura de datos
+│   ├── __init__.py
+│   ├── user.py                      @dataclass User
+│   └── data_entry.py                @dataclass DataEntry
+│
+├── services/                        CAPA 3: Lógica de negocio
+│   ├── __init__.py
+│   ├── text_analyzer.py             TextAnalyzerService
+│   ├── data_processor.py            DataProcessorService
+│   └── user_service.py              UserService
+│
+├── repositories/                    CAPA 2: Acceso a datos
+│   ├── __init__.py
+│   ├── data_repository.py           DataRepository
+│   └── user_repository.py           UserRepository
+│
+├── app.py                           CAPA 1: Presentación
+├── config.py                        Configuración global
+└── __init__.py
+
+════════════════════════════════════════════════════════════════════════════════
+
+🔄 FLUJO DE DATOS
+
+LECTURA (desde el usuario hasta obtener datos):
+
+app.py (usuario)
+  │
+  ├─→ TextAnalyzerService.analyze_text()
+  │        │
+  │        └─→ Lógica de análisis
+  │
+  └─→ DataRepository.get_by_id()
+           │
+           └─→ Retorna DataEntry
+
+ESCRITURA (desde el usuario hasta guardar datos):
+
+app.py (usuario crea)
+  │
+  ├─→ models.User()  (Crea con validación)
+  │
+  └─→ UserRepository.save()  (Guarda en repo)
+
+
+PROCESAMIENTO (Todo junto):
+
+app.py
+  │
+  ├─→ DataRepository.get_unprocessed()  ← Obtiene datos sin procesar
+  │
+  ├─→ DataProcessorService.process_entry()  ← Procesa cada uno
+  │
+  └─→ DataRepository.update()  ← Guarda resultados
+
+════════════════════════════════════════════════════════════════════════════════
+
+💼 RESPONSABILIDADES DE CADA CAPA
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ CAPA DE MODELOS (models/)                                                    │
+├──────────────────────────────────────────────────────────────────────────────┤
+│ Responsabilidades:                                                            │
+│ ✓ Definir estructura de datos                                               │
+│ ✓ Validar datos en __post_init__                                            │
+│ ✓ Serializar/deserializar (to_dict, from_dict)                              │
+│ ✓ Lógica simple de objetos (propiedades, métodos básicos)                    │
+│                                                                               │
+│ NO deben:                                                                     │
+│ ✗ Acceder a repositorios                                                    │
+│ ✗ Contener lógica de negocio compleja                                       │
+│ ✗ Realizar cálculos complejos                                               │
+│                                                                               │
+│ Ejemplo:                                                                      │
+│   @dataclass                                                                 │
+│   class User:                                                                │
+│       id: int                                                                │
+│       username: str                                                          │
+│       email: str                                                             │
+│                                                                               │
+│       def __post_init__(self):                                              │
+│           if len(username) < 3:  ← Validación básica                        │
+│               raise ValueError()                                             │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ CAPA DE SERVICIOS (services/)                                                │
+├──────────────────────────────────────────────────────────────────────────────┤
+│ Responsabilidades:                                                            │
+│ ✓ Contener lógica de negocio                                                │
+│ ✓ Orquestar operaciones (multi-paso)                                         │
+│ ✓ Llamar a repositorios para obtener datos                                   │
+│ ✓ Procesar y transformar datos                                               │
+│ ✓ Validaciones complejas                                                     │
+│                                                                               │
+│ NO deben:                                                                     │
+│ ✗ Interactuar directamente con BD                                           │
+│ ✗ Manejar I/O directo (lectura archivos, requests)                          │
+│ ✗ Contener interfaz de usuario                                              │
+│                                                                               │
+│ Ejemplo:                                                                      │
+│   class TextAnalyzerService:                                                 │
+│       def analyze_text(self, text: str):                                    │
+│           analysis = {}                                                      │
+│           analysis['length'] = len(text)  ← Lógica                          │
+│           analysis['words'] = len(text.split())                             │
+│           return analysis                                                    │
+│                                                                               │
+│   class DataProcessorService:                                                │
+│       def process_entry(self, entry: DataEntry):                            │
+│           entry_dict = self.repository.get_by_id(entry.id)                  │
+│           result = self._complex_processing(entry_dict)  ← Lógica           │
+│           self.repository.update(entry.id, result=result)                   │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ CAPA DE REPOSITORIOS (repositories/)                                         │
+├──────────────────────────────────────────────────────────────────────────────┤
+│ Responsabilidades:                                                            │
+│ ✓ CRUD básico (Create, Read, Update, Delete)                                │
+│ ✓ Acceso a datos (BD, archivos, APIs, etc)                                  │
+│ ✓ Consultas filtradas (get_by_id, get_by_user, etc)                         │
+│ ✓ Abstracción: servicios no saben CÓMO se guardan datos                      │
+│                                                                               │
+│ NO deben:                                                                     │
+│ ✗ Contener lógica de negocio                                                │
+│ ✗ Procesar datos                                                             │
+│ ✗ Tomar decisiones                                                           │
+│                                                                               │
+│ Ejemplo:                                                                      │
+│   class DataRepository:                                                      │
+│       def __init__(self):                                                    │
+│           self._data_store = {}  ← Almacenamiento (actualmente en memoria)  │
+│                                                                               │
+│       def save(self, entry):                                                 │
+│           self._data_store[entry.id] = entry  ← Solo guardar               │
+│           return entry                                                       │
+│                                                                               │
+│       def get_by_id(self, id):                                              │
+│           return self._data_store.get(id)  ← Solo obtener                   │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ CAPA DE APLICACIÓN (app.py)                                                  │
+├──────────────────────────────────────────────────────────────────────────────┤
+│ Responsabilidades:                                                            │
+│ ✓ Menú interactivo con usuario                                               │
+│ ✓ Orquestar servicios y repositorios                                          │
+│ ✓ Mostrar resultados                                                         │
+│ ✓ Manejar entrada del usuario                                                │
+│                                                                               │
+│ NO deben:                                                                     │
+│ ✗ Contener lógica de negocio compleja                                       │
+│ ✗ Acceder directo a repositorios                                             │
+│ ✗ Procesar datos (delegaralo a servicios)                                    │
+│                                                                               │
+│ Ejemplo:                                                                      │
+│   class Application:                                                         │
+│       def process_text(self):                                                │
+│           text = input("Ingresa texto: ")                                   │
+│           # Delega a servicio                                                │
+│           result = self.text_analyzer.analyze_text(text)                    │
+│           print(result)  ← Solo mostrar                                      │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+════════════════════════════════════════════════════════════════════════════════
+
+🎯 VENTAJAS DE ESTA ARQUITECTURA
+
+1. SEPARACIÓN DE RESPONSABILIDADES
+   ✓ Cada capa hace una sola cosa
+   ✓ Código más limpio y comprensible
+
+2. TESTABILIDAD
+   ✓ Fácil crear tests unitarios
+   ✓ Mockear servicios/repositorios
+   ✓ Tests sin necesidad de BD real
+
+3. MANTENIBILIDAD
+   ✓ Cambios localizados
+   ✓ Fácil ubicar bugs
+   ✓ Refactoring seguro
+
+4. REUTILIZACIÓN
+   ✓ Servicios reutilizables desde diferentes interfaces
+   ✓ Cambiar BD sin cambiar servicios
+
+5. ESCALABILIDAD
+   ✓ Agregar nuevos servicios fácilmente
+   ✓ Agregar nuevos repositorios (BD, APIs)
+   ✓ Crecimiento sin romper código existente
+
+════════════════════════════════════════════════════════════════════════════════
+
+🔄 EJEMPLO COMPLETO: FLUJO DE USUARIO
+
+USUARIO INGRESA: "Analizar este texto"
+                        ▼
+USER INTERFACE (app.py):
+  ├─ Lee entrada del usuario
+  ├─ Llama: self.text_analyzer.analyze_text(text)
+                        ▼
+SERVICE LAYER (TextAnalyzerService):
+  ├─ Valida entrada
+  ├─ Realiza cálculos:
+  │   - length = len(text)
+  │   - words = len(text.split())
+  │   - frequency = calcular_frecuencia(text)
+  ├─ (NO accede a BD)
+  └─ Retorna diccionario con resultados
+                        ▼
+USER INTERFACE (app.py):
+  ├─ Recibe resultados
+  └─ Muestra al usuario
+
+════════════════════════════════════════════════════════════════════════════════
+
+💾 EJEMPLO COMPLETO: GUARDAR DATOS
+
+USUARIO CREA: User(username="john", email="john@example.com")
+                        ▼
+USER INTERFACE (app.py):
+  └─ Llama: self.user_service.create_user(username, email)
+                        ▼
+SERVICE LAYER (UserService):
+  ├─ Crea modelo: user = User(...)
+  │   (En __post_init__ se valida)
+  ├─ Llama: self.user_repo.save(user)
+                        ▼
+REPOSITORY LAYER (UserRepository):
+  └─ self._user_store[user.id] = user
+                        ▼
+SERVICE LAYER (UserService):
+  └─ Retorna usuario creado
+                        ▼
+USER INTERFACE (app.py):
+  └─ Muestra: "Usuario creado"
+
+════════════════════════════════════════════════════════════════════════════════
+
+🚀 FUTURO: CAMBIAR LA BD
+
+Actualmente: Datos en memoria (_data_store = {})
+En el futuro: Cambiar a SQL sin tocar servicios
+
+Opción 1: Usar SqlAlchemy
+  ✗ Cambiar solo:
+    - Repository: usar SQL
+  ✓ Sin cambiar:
+    - Services
+    - Models
+    - app.py
+
+Opción 2: Usar MongoDB
+  ✗ Cambiar solo:
+    - Repository: usar PyMongo
+  ✓ Sin cambiar:
+    - Services
+    - Models
+    - app.py
+
+Opción 3: Usar API Externa
+  ✗ Cambiar solo:
+    - Repository: usar requests
+  ✓ Sin cambiar:
+    - Services
+    - Models
+    - app.py
+
+════════════════════════════════════════════════════════════════════════════════
+
+📋 PATRONES IMPLEMENTADOS
+
+✓ REPOSITORY PATTERN
+  - DataRepository y UserRepository abstraen acceso a datos
+  - Servicios trabajan con repositorios, no con BD
+
+✓ SERVICE LAYER PATTERN
+  - TextAnalyzerService, DataProcessorService, UserService
+  - Contienen lógica de negocio
+
+✓ DOMAIN MODEL PATTERN
+  - User y DataEntry son modelos de dominio
+  - Contienen datos y validación
+
+✓ DEPENDENCY INJECTION
+  - Servicios reciben Logger (inyectado)
+  - app.py inyecta servicios y repositorios
+
+════════════════════════════════════════════════════════════════════════════════
+
+🧪 TESTING
+
+Cada capa se prueba independientemente:
+
+Models:
+  ✓ Crear instancias
+  ✓ Validaciones
+
+Services:
+  ✓ Lógica de negocio
+  ✓ Resultados correctos
+  ✓ (Sin necesidad de BD real)
+
+Repositories:
+  ✓ CRUD básico
+  ✓ Consultas
+
+Integración:
+  ✓ Todo junto
+
+════════════════════════════════════════════════════════════════════════════════
+
+🎓 CONCLUSIÓN
+
+La arquitectura de capas:
+✓ Es profesional y escalable
+✓ Facilita testing y mantenimiento
+✓ Separa responsabilidades
+✓ Permite reutilizar componentes
+✓ Es el estándar en aplicaciones reales
+
+Esta estructura te prepara para proyectos reales y es base para frameworks
+como Django, FastAPI, Spring, etc.
+
+════════════════════════════════════════════════════════════════════════════════

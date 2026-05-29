@@ -1,213 +1,136 @@
-# Estructura del Proyecto Python Main
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Python Main - Proyecto Educativo</title>
+  <style>
+    body { font-family: Arial, sans-serif; line-height: 1.6; padding: 20px; background: #f7f8fb; color: #1f2937; }
+    h1, h2, h3 { color: #111827; }
+    h1 { border-bottom: 4px solid #2563eb; padding-bottom: 10px; }
+    h2 { margin-top: 32px; color: #1d4ed8; }
+    h3 { color: #1e3a8a; }
+    p { margin: 12px 0; }
+    ul { margin: 10px 0 10px 24px; }
+    li { margin: 6px 0; }
+    .box { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; margin-bottom: 24px; }
+    .tag { display: inline-block; background: #e0f2fe; color: #0369a1; padding: 4px 10px; border-radius: 999px; margin-right: 8px; font-size: 0.95em; }
+    code { background: #f3f4f6; padding: 4px 8px; border-radius: 6px; }
+    pre { background: #1e293b; color: #f8fafc; padding: 16px; border-radius: 12px; overflow-x: auto; }
+    a { color: #2563eb; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <h1>Python Main - Proyecto Educativo</h1>
+  <p>Este proyecto ha sido actualizado para funcionar con <strong>una Arquitectura por Capas</strong>. Actualmente está organizado para que sea más mantenible, claro y fácil de escalar.</p>
 
-## Descripción General
-Python Main es una aplicación educativa desarrollada como proyecto de aprendizaje en programación Python. Demuestra las mejores prácticas de estructura de proyectos Python profesionales, incluyendo modularización, validación, manejo de errores y pruebas unitarias.
+  <div class="box">
+    <h2>✳️ Actualización principal</h2>
+    <p>Se reorganizó la aplicación dentro de las capas de <strong>Models</strong>, <strong>Services</strong> y <strong>Repositories</strong>. El archivo <code>src/app.py</code> ahora orquesta el flujo entre estas capas sin contener la lógica de negocio principal.</p>
+    <h3>Carpetas actualizadas</h3>
+    <ul>
+      <li><code>src/models/</code>: modelos de dominio con <code>User</code> y <code>DataEntry</code>.</li>
+      <li><code>src/services/</code>: lógica de negocio para análisis, procesamiento y gestión de usuarios.</li>
+      <li><code>src/repositories/</code>: almacenamiento en memoria abstraído y CRUD para datos y usuarios.</li>
+      <li><code>src/app.py</code>: punto de orquestación simplificado.</li>
+      <li><code>src/__init__.py</code>: exporta componentes públicos y define versión <code>2.0.0</code>.</li>
+      <li><code>docs/ARCHITECTURE.txt</code>: nueva documentación explicativa de la arquitectura.</li>
+    </ul>
+  </div>
 
-## 📁 Estructura de Carpetas
+  <div class="box">
+    <h2>📁 Estructura de Carpetas</h2>
+    <pre>python-main/
+├── src/
+│   ├── models/
+│   │   ├── user.py
+│   │   └── data_entry.py
+│   ├── services/
+│   │   ├── text_analyzer.py
+│   │   ├── data_processor.py
+│   │   └── user_service.py
+│   ├── repositories/
+│   │   ├── data_repository.py
+│   │   └── user_repository.py
+│   ├── app.py
+│   ├── config.py
+│   └── __init__.py
+├── utils/
+├── tests/
+├── docs/
+├── data/
+├── main.py
+├── config.ini
+├── requirements.txt
+└── setup.py</pre>
+  </div>
 
-```
-python-main/
-├── src/                          # Código fuente principal
-│   ├── __init__.py              # Inicializador del paquete
-│   ├── app.py                   # Aplicación principal
-│   ├── config.py                # Configuración centralizada
-│   └── main.py                  # Punto de entrada
-│
-├── utils/                        # Funciones y utilidades reutilizables
-│   ├── __init__.py              # Inicializador
-│   ├── helpers.py               # Funciones auxiliares (Logger, formateo)
-│   └── validators.py            # Funciones de validación de datos
-│
-├── tests/                        # Pruebas unitarias
-│   ├── __init__.py              # Inicializador
-│   └── test_main.py             # Suite de pruebas
-│
-├── data/                         # Directorio para datos de entrada/salida
-│   └── (archivos de datos)
-│
-├── docs/                         # Documentación del proyecto
-│   └── (archivos de documentación)
-│
-├── main.py                       # Script ejecutable principal
-├── config.ini                    # Archivo de configuración
-├── requirements.txt              # Dependencias del proyecto
-├── setup.py                      # Configuración del paquete
-├── README.txt                    # Este archivo
-└── .gitignore                    # Archivos a ignorar en Git
+  <div class="box">
+    <h2>🧩 Arquitectura por Capas</h2>
+    <p>La aplicación está organizada en capas separadas para que cada responsabilidad quede clara:</p>
+    <ul>
+      <li><strong>Models</strong>: estructuras de datos y validación.</li>
+      <li><strong>Services</strong>: reglas de negocio y procesamiento.</li>
+      <li><strong>Repositories</strong>: acceso y persistencia de datos.</li>
+      <li><strong>App</strong>: orquestación y uso de las demás capas.</li>
+    </ul>
+    <p>Esto mejora la mantenibilidad y permite cambiar la fuente de datos sin modificar la lógica de negocio.</p>
+  </div>
 
-
-## 🎯 Componentes Principales
-
-### 1. Módulo src/
-**app.py**: Clase Application que orquesta toda la lógica
-- Menú principal interactivo
-- Procesamiento de datos
-- Visualización de configuración
-- Sistema de pruebas integradas
-
-**config.py**: Clase Config para gestionar configuración
-- Parámetros de aplicación
-- Rutas de directorios
-- Configuración de base de datos
-- Carga de archivos de configuración
-
-**__init__.py**: Expone las interfaces públicas del paquete
-
-### 2. Módulo utils/
-**helpers.py**: Funciones auxiliares
-- Logger: Sistema de logging centralizado
-- print_header(): Imprime encabezados formateados
-- print_section(): Imprime títulos de secciones
-- get_timestamp(): Obtiene marca de tiempo ISO
-- format_size(): Formatea tamaños (B, KB, MB, GB)
-- merge_dicts(): Fusiona diccionarios
-
-**validators.py**: Validadores de datos
-- validate_input(): Valida texto con rango de longitud
-- validate_email(): Valida direcciones de correo
-- validate_number(): Valida números en rango
-- validate_url(): Valida URLs
-- validate_list(): Valida tipo de elementos en lista
-- validate_dict_keys(): Valida claves en diccionario
-
-### 3. Módulo tests/
-**test_main.py**: Suite de pruebas unitarias
-- TestValidators: Pruebas del módulo validators
-- TestHelpers: Pruebas del módulo helpers
-- TestIntegration: Pruebas de integración
-- Ejecutar con: python -m pytest tests/
-
-
-## 🚀 Cómo Usar
-
-### Instalación Inicial
-```
+  <div class="box">
+    <h2>🚀 Uso rápido</h2>
+    <pre>python -m venv venv
+venv\Scripts\activate
 pip install -r requirements.txt
-```
+python main.py</pre>
+  </div>
 
-### Ejecutar la Aplicación
-```
-python main.py
-```
+  <div class="box">
+    <h2>🧪 Ejecutar pruebas</h2>
+    <pre>python -m pytest tests/test_main.py -v</pre>
+    <p>Opcional:</p>
+    <pre>python -m pytest tests/test_main.py --cov=src --cov=utils</pre>
+  </div>
 
-### Ejecutar Pruebas
-```
-python -m pytest tests/test_main.py -v
-```
+  <div class="box">
+    <h2>📌 Cambios destacados de la versión</h2>
+    <ul>
+      <li>Nuevo diseño por capas: <code>models/</code>, <code>services/</code> y <code>repositories/</code>.</li>
+      <li><code>app.py</code> simplificado para ejecutar un flujo modular.</li>
+      <li>Modelos con validación y serialización.</li>
+      <li>Servicios independientes de negocio.</li>
+      <li>Repositorios que abstraen la persistencia de datos.</li>
+      <li>Versión actualizada a <code>2.0.0</code>.</li>
+    </ul>
+  </div>
 
-O con cobertura de código:
-```
-python -m pytest tests/test_main.py --cov=src --cov=utils
-```
+  <div class="box">
+    <h2>💡 Beneficios</h2>
+    <ul>
+      <li>Mejor organización del código.</li>
+      <li>Pruebas más fáciles de mantener.</li>
+      <li>Separación clara de responsabilidades.</li>
+      <li>Listo para ampliar con base de datos real.</li>
+      <li>Menos lógica en el archivo principal.</li>
+    </ul>
+  </div>
 
-### Instalar como Paquete
-```
-python setup.py install
-```
+  <div class="box">
+    <h2>📄 Documentación</h2>
+    <ul>
+      <li><code>docs/ARCHITECTURE.txt</code> - Explica la arquitectura por capas.</li>
+      <li><code>docs/INSTALLATION.txt</code> - Guía de instalación.</li>
+      <li><code>docs/USAGE.txt</code> - Uso de la aplicación.</li>
+      <li><code>docs/TESTING.txt</code> - Ejecución de pruebas.</li>
+    </ul>
+  </div>
 
+  <div class="box">
+    <h2>📄 Licencia</h2>
+    <p>MIT License - Libre para usar en proyectos personales y educativos.</p>
+  </div>
 
-## 📚 Lecciones de Programación Incluidas
-
-1. **Modularización**: Código dividido en módulos reutilizables
-2. **Programación Orientada a Objetos**: Uso de clases y herencia
-3. **Validación de Datos**: Funciones de validación robustas
-4. **Manejo de Errores**: Try-except y logging de errores
-5. **Pruebas Unitarias**: Suite completa con unittest
-6. **Configuración**: Gestión centralizada de configuración
-7. **Documentación**: Docstrings en cada función
-8. **Logging**: Sistema centralizado de registros
-
-
-## 🔧 Configuración
-
-El archivo `config.ini` contiene:
-- Parámetros de aplicación (nombre, versión, debug)
-- Configuración de base de datos
-- Niveles de logging
-- Rutas de directorios
-
-Las variables de entorno anularán los valores por defecto.
-
-
-## 📦 Dependencias Principales
-
-- **requests**: Para solicitudes HTTP (opcional)
-- **pytest**: Para ejecución de pruebas
-- **python-dotenv**: Para cargar variables de entorno
-- **PyYAML**: Para manejo de archivos YAML
-
-
-## 🧪 Funcionalidades Principales
-
-### 1. Procesamiento de Datos
-- Acepta entrada del usuario
-- Valida la entrada
-- Analiza el texto (longitud, palabras, inversión)
-- Registra las operaciones
-
-### 2. Visualización de Configuración
-- Muestra todos los parámetros actuales
-- Obtiene valores de variables de entorno
-- Muestra rutas de directorios
-
-### 3. Sistema de Pruebas Integrado
-- Pruebas básicas de validadores
-- Pruebas de funciones auxiliares
-- Pruebas de integración
-- Visualización de resultados
-
-
-## 🎓 Para Estudiantes
-
-Este proyecto es un excelente punto de partida para aprender:
-- Cómo estructurar un proyecto Python profesional
-- Mejores prácticas de codificación
-- Importancia de la validación de datos
-- Uso de pruebas unitarias
-- Gestión de configuración
-- Documentación de código
-
-
-## 📝 Próximas Mejoras Sugeridas
-
-1. Implementar conexión a base de datos real
-2. Agregar API REST con Flask
-3. Implementar caché de resultados
-4. Agregar más tipos de validadores
-5. Crear interfaz gráfica (GUI)
-6. Implementar sistema de permisos
-7. Agregar logging a archivos
-8. Crear documentación con Sphinx
-
-
-## 🤝 Contribuciones
-
-Para contribuir:
-1. Fork del proyecto
-2. Crear rama para la característica
-3. Commit de cambios
-4. Push a la rama
-5. Abrir Pull Request
-
-
-## 📄 Licencia
-
-MIT License - Libre para usar en proyectos personales y educativos
-
-
-## 👤 Autor
-
-Estudiante de Programación Python
-Version: 1.0.0
-Creado: 2024-2025
-
-
-## 📞 Soporte
-
-Para preguntas o problemas, consulta la documentación en la carpeta docs/
-o revisa el código fuente con comentarios detallados.
-
-
----
-
-¡Feliz codificación! 🐍✨
+  <footer>
+    <p>© Python Main - Arquitectura por Capas</p>
+  </footer>
+</body>
+</html>

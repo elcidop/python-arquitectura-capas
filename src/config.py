@@ -13,7 +13,7 @@ class Config:
     # Configuración por defecto
     DEBUG = True
     APP_NAME = "Python Main Application"
-    VERSION = "1.0.0"
+    VERSION = "2.0.0"
     
     # Rutas
     BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
